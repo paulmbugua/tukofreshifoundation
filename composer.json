@@ -15,9 +15,10 @@
     "drupal/core-vendor-hardening": "^11.5",
     "drupal/drupal_cms_installer": "^2",
     "drupal/site_template_helper": "^2",
-    "internal/dload": "^1.17"
+    "internal/dload": "^1.17",
+    "drush/drush": "^13.7"
   },
-  "require-dev": {"drush/drush":"^13.7","drupal/core-dev":"^11.5","phpunit/phpunit":"^11.5"},
+  "require-dev": {"drupal/core-dev":"^11.5","phpunit/phpunit":"^11.5"},
   "minimum-stability": "stable",
   "prefer-stable": true,
   "config": {
