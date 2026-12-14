@@ -2,7 +2,7 @@
 <header class="tf-header" role="banner">
   <div class="tf-header-inner">
     <a class="tf-brand" href="{{ path('<front>') }}" aria-label="{{ 'Tuko Freshi Foundation home'|t }}">
-      <img src="{{ directory }}/assets/logo.svg" alt="" width="188" height="48">
+      <img src="{{ base_path ~ directory }}/assets/logo.svg" alt="" width="188" height="48">
     </a>
     <button class="tf-menu-toggle" type="button" aria-expanded="false" aria-controls="tf-navigation">{{ 'Menu'|t }}</button>
     <nav id="tf-navigation" class="tf-navigation" aria-label="{{ 'Primary navigation'|t }}">
@@ -19,7 +19,7 @@
 <main id="main-content" tabindex="-1">{{ page.content }}</main>
 <footer class="tf-footer" role="contentinfo">
   <div class="tf-footer-grid">
-    <div><img src="{{ directory }}/assets/logo-inverse.svg" alt="Tuko Freshi Foundation" width="188" height="48"><p>Nutrition, health and social learning for thriving communities.</p></div>
+    <div><img src="{{ base_path ~ directory }}/assets/logo-inverse.svg" alt="Tuko Freshi Foundation" width="188" height="48"><p>Nutrition, health and social learning for thriving communities.</p></div>
     <div><h2>{{ 'Explore'|t }}</h2><a href="/programmes">{{ 'Programmes'|t }}</a><a href="/resources">{{ 'Knowledge centre'|t }}</a><a href="/impact">{{ 'Impact & learning'|t }}</a></div>
     <div><h2>{{ 'Connect'|t }}</h2><a href="/events">{{ 'Events'|t }}</a><a href="/stories">{{ 'Stories'|t }}</a><a href="/contact">{{ 'Contact'|t }}</a></div>
   </div>
