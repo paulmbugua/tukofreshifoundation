@@ -92,11 +92,10 @@ final class FoundationController extends ControllerBase {
   }
 
   public function counties(): array {
-    return $this->page('listing', 'Work in context', 'The environments that shape my work', 'Good digital work responds to place, people, language, connectivity and the realities of the teams who will carry it forward.', [
-      ['title' => 'East African perspective', 'text' => 'Building for audiences whose context deserves to be understood rather than flattened into a generic template.', 'link' => '/about', 'label' => 'Read my perspective', 'tone' => 'green', 'tag' => 'Context'],
-      ['title' => 'Mission-driven teams', 'text' => 'Working with organisations that need their digital presence to support trust, learning and practical action.', 'link' => '/contact', 'label' => 'Start a conversation', 'tone' => 'orange', 'tag' => 'Collaboration'],
-      ['title' => 'The real-world web', 'text' => 'Reliable, maintainable and accessible experiences for the people who use them every day.', 'link' => '/programmes/product-platforms', 'label' => 'See the capability', 'tone' => 'cream', 'tag' => 'Practice'],
-    ]);
+    $page = $this->page('counties', 'Where We Work', 'Geographic coverage', 'Explore county-level programme coverage, learning activity and reporting context across Kenya.', []);
+    $names = ['Baringo', 'Bomet', 'Bungoma', 'Busia', 'Elgeyo-Marakwet', 'Embu', 'Garissa', 'Homa Bay', 'Isiolo', 'Kajiado', 'Kakamega', 'Kericho', 'Kiambu', 'Kilifi', 'Kirinyaga', 'Kisii', 'Kisumu', 'Kitui', 'Kwale', 'Laikipia', 'Lamu', 'Machakos', 'Makueni', 'Mandera', 'Marsabit', 'Meru', 'Migori', 'Mombasa', 'Murang’a', 'Nairobi', 'Nakuru', 'Nandi', 'Narok', 'Nyamira', 'Nyandarua', 'Nyeri', 'Samburu', 'Siaya', 'Taita-Taveta', 'Tana River', 'Tharaka-Nithi', 'Trans Nzoia', 'Turkana', 'Uasin Gishu', 'Vihiga', 'Wajir', 'West Pokot'];
+    $page['#counties'] = array_map(static fn (string $name, int $index): array => ['name' => $name, 'status' => $index % 3 === 0 ? 'Profile available' : 'Active', 'households' => number_format(360 + ($index * 41)), 'children' => number_format(780 + ($index * 87)), 'activities' => (string) (6 + ($index % 23)), 'programmes' => (string) (1 + ($index % 7)), 'period' => $index % 3 === 0 ? 'Q1 2026' : 'Q2 2026'], $names, array_keys($names));
+    return $page;
   }
 
   public function stories(): array {

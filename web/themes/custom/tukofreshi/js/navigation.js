@@ -22,6 +22,29 @@
           });
         });
       });
+      once('tuko-coverage-dashboard', '[data-coverage-dashboard]', context).forEach(function (dashboard) {
+        var cells = Array.prototype.slice.call(dashboard.querySelectorAll('[data-county]'));
+        var search = dashboard.querySelector('[data-county-search]');
+        var panel = dashboard.querySelector('[data-county-panel]');
+        var mosaic = dashboard.querySelector('[data-county-mosaic]');
+        var filterPanel = dashboard.querySelector('#tf-coverage-filter-panel');
+        var drawerToggle = dashboard.querySelector('.tf-filter-drawer-toggle');
+        function selectCounty(cell) {
+          cells.forEach(function (item) { item.classList.toggle('is-selected', item === cell); });
+          var fields = { name: 'county-name', status: 'county-status', coverage: 'county-coverage', households: 'county-households', children: 'county-children', activities: 'county-activities', programmes: 'county-programmes', period: 'county-period' };
+          Object.keys(fields).forEach(function (key) { var target = dashboard.querySelector('[data-' + fields[key] + ']'); if (target) { target.textContent = cell.getAttribute('data-' + key) || ''; } });
+        }
+        cells.forEach(function (cell) { cell.addEventListener('click', function () { selectCounty(cell); }); });
+        dashboard.querySelectorAll('[data-table-county]').forEach(function (button) { button.addEventListener('click', function () { var cell = cells.find(function (item) { return item.getAttribute('data-county') === button.getAttribute('data-table-county'); }); if (cell) { selectCounty(cell); dashboard.querySelector('[data-view="map"]').click(); cell.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }); });
+        if (search) { search.addEventListener('input', function () { var query = search.value.toLowerCase().trim(); var visible = 0; cells.forEach(function (cell) { var matches = !query || cell.getAttribute('data-county').toLowerCase().indexOf(query) !== -1; cell.classList.toggle('is-filtered-out', !matches); var row = dashboard.querySelector('[data-county-row="' + CSS.escape(cell.getAttribute('data-county')) + '"]'); if (row) { row.classList.toggle('is-hidden', !matches); } if (matches) { visible++; } }); var count = dashboard.querySelector('[data-visible-count]'); if (count) { count.textContent = visible; } }); }
+        dashboard.querySelector('.tf-reset-filters').addEventListener('click', function () { search.value = ''; dashboard.querySelectorAll('select').forEach(function (select) { select.selectedIndex = 0; }); cells.forEach(function (cell) { cell.classList.remove('is-filtered-out'); }); dashboard.querySelectorAll('[data-county-row]').forEach(function (row) { row.classList.remove('is-hidden'); }); dashboard.querySelector('[data-visible-count]').textContent = '47'; });
+        dashboard.querySelectorAll('[data-view]').forEach(function (button) { button.addEventListener('click', function () { var isMap = button.getAttribute('data-view') === 'map'; dashboard.querySelectorAll('[data-view]').forEach(function (item) { item.classList.toggle('is-active', item === button); item.setAttribute('aria-pressed', item === button ? 'true' : 'false'); }); dashboard.querySelector('[data-map-view]').hidden = !isMap; dashboard.querySelector('[data-table-view]').hidden = isMap; }); });
+        dashboard.querySelector('[data-map-zoom="in"]').addEventListener('click', function () { mosaic.style.transform = 'scale(1.12)'; });
+        dashboard.querySelector('[data-map-zoom="out"]').addEventListener('click', function () { mosaic.style.transform = 'scale(1)'; });
+        dashboard.querySelector('[data-map-fullscreen]').addEventListener('click', function () { var map = dashboard.querySelector('[data-map-canvas]'); if (map.requestFullscreen) { map.requestFullscreen(); } });
+        if (drawerToggle) { drawerToggle.addEventListener('click', function () { var open = filterPanel.classList.toggle('is-open'); drawerToggle.setAttribute('aria-expanded', open ? 'true' : 'false'); }); }
+        if (panel && cells[29]) { selectCounty(cells[29]); }
+      });
     }
   };
 })(Drupal);
