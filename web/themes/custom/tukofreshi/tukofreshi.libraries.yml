@@ -1,5 +1,5 @@
 global:
-  version: 1.0.7
+  version: 1.0.8
   css:
     theme:
       css/base.css: {}
