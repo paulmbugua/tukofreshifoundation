@@ -7,7 +7,7 @@ tukofreshi_foundation.dashboard:
     _permission: 'access content'
 
 tukofreshi_foundation.home:
-  path: '/'
+  path: '/home'
   defaults:
     _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::home'
     _title: 'Tuko Freshi Foundation'
