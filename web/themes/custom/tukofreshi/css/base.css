@@ -310,6 +310,10 @@ a:focus-visible,button:focus-visible,input:focus-visible { outline:.22rem solid 
 .tf-county-cell:hover { filter:brightness(1.12); transform:scale(1.06); z-index:2; }
 .tf-county-cell.is-selected { background:var(--tf-gold)!important; border:3px solid #fff; box-shadow:0 0 0 2px var(--tf-gold); color:var(--tf-forest); transform:scale(1.08); z-index:3; }
 .tf-county-cell.is-filtered-out { display:none; }
+.tf-kenya-svg { display:block; height:auto; margin:0 auto; max-height:34rem; max-width:58rem; overflow:visible; width:100%; }
+.tf-county-shape path { fill:var(--tf-leaf); fill-opacity:.9; stroke:#fff; stroke-linejoin:round; stroke-width:1.15; vector-effect:non-scaling-stroke; }
+.tf-county-shape:nth-child(3n) path { fill:#4c875b; }.tf-county-shape:nth-child(4n) path { fill:var(--tf-primary); }.tf-county-shape:nth-child(5n) path { fill:var(--tf-mint); }.tf-county-shape:nth-child(7n) path { fill:#d2ded0; }
+.tf-county-shape:hover path { filter:brightness(1.12); }.tf-county-shape.is-selected path { fill:var(--tf-gold)!important; stroke:var(--tf-forest); stroke-width:2.4; }
 .tf-map-caption { bottom:1rem; color:var(--tf-muted); font-size:.73rem; left:1.5rem; position:absolute; }
 .tf-choropleth { align-items:center; background:rgba(255,255,255,.85); bottom:1rem; display:flex; gap:.3rem; padding:.55rem; position:absolute; right:1rem; }
 .tf-choropleth span { color:var(--tf-muted); font-size:.65rem; }.tf-choropleth em { display:none; }
