@@ -67,7 +67,7 @@
         }
         async function renderSingleCountyBoundaryLayer() {
           try {
-            var response = await fetch('https://raw.githubusercontent.com/r115/keAdminBounds/master/kenyan-counties.geojson');
+            var response = await fetch('/themes/custom/tukofreshi/assets/kenya-counties.geojson');
             if (!response.ok) { return; }
             var collection = await response.json(); var features = collection.features; var points = [];
             function rings(feature) { return feature.geometry.type === 'MultiPolygon' ? feature.geometry.coordinates.reduce(function (all, polygon) { return all.concat(polygon); }, []) : feature.geometry.coordinates; }
