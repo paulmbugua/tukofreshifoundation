@@ -20,3 +20,4 @@
 *.sql
 *.sql.gz
 /.phpunit.result.cache
+/work/
