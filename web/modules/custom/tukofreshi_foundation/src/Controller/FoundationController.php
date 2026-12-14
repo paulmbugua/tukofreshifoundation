@@ -30,26 +30,41 @@ final class FoundationController extends ControllerBase {
   }
 
   public function programmes(): array {
-    return $this->page('listing', 'What I do', 'Capabilities', 'I help ideas become digital products that are easier to use, easier to manage and easier to grow.', [
-      ['title' => 'Product & web platforms', 'text' => 'Websites, portals and content platforms with strong information architecture, accessible interfaces and a practical publishing workflow.', 'link' => '/programmes/product-platforms', 'label' => 'View capability', 'tone' => 'green', 'tag' => 'Build'],
-      ['title' => 'Strategy & systems', 'text' => 'Technical direction, workflow mapping, deployment planning and the decisions that keep a project healthy after launch.', 'link' => '/programmes/strategy-systems', 'label' => 'View capability', 'tone' => 'orange', 'tag' => 'Shape'],
-      ['title' => 'Content & knowledge', 'text' => 'Content models, editorial systems and information that help the right people find and use what they need.', 'link' => '/programmes/content-knowledge', 'label' => 'View capability', 'tone' => 'cream', 'tag' => 'Clarify'],
-      ['title' => 'Public-interest technology', 'text' => 'Digital work for foundations, community initiatives and teams trying to create a more useful public internet.', 'link' => '/programmes/public-interest', 'label' => 'View capability', 'tone' => 'green', 'tag' => 'Contribute'],
+    $page = $this->page('programmes', 'Our programmes', 'Where knowledge becomes action', 'Eight connected programme areas bring nutrition, health, resilience, safeguarding and learning closer to communities.', [
+      ['title' => 'Maternal & child nutrition', 'text' => 'Supporting healthy beginnings through practical knowledge, care and connection.', 'link' => '/programmes/nutrition-wellbeing', 'label' => 'Explore programme', 'tone' => 'green', 'tag' => 'Nutrition', 'image' => '/themes/custom/tukofreshi/assets/programme-maternal.png'],
+      ['title' => 'Nutrition education & counselling', 'text' => 'Making healthy choices, food diversity and nutrition literacy easier to understand.', 'link' => '/programmes/nutrition-education', 'label' => 'Explore programme', 'tone' => 'orange', 'tag' => 'Learning', 'image' => '/themes/custom/tukofreshi/assets/community-learning.png'],
+      ['title' => 'Food security & sustainable agriculture', 'text' => 'Connecting nutritious diets with resilient households and local food systems.', 'link' => '/programmes/food-security', 'label' => 'Explore programme', 'tone' => 'cream', 'tag' => 'Resilience', 'image' => '/themes/custom/tukofreshi/assets/programme-food-security.png'],
+      ['title' => 'Social protection & household resilience', 'text' => 'Building awareness of support systems that help households navigate vulnerability.', 'link' => '/programmes/social-protection', 'label' => 'Explore programme', 'tone' => 'green', 'tag' => 'Protection', 'image' => '/themes/custom/tukofreshi/assets/healthy-kenyan-meal.png'],
+      ['title' => 'Child protection & safeguarding', 'text' => 'Promoting safe, supportive environments and responsible referral awareness.', 'link' => '/programmes/child-protection', 'label' => 'Explore programme', 'tone' => 'orange', 'tag' => 'Safeguarding', 'image' => '/themes/custom/tukofreshi/assets/programme-child-protection.png'],
+      ['title' => 'Community health empowerment', 'text' => 'Equipping local voices and frontline teams with practical health learning.', 'link' => '/programmes/community-health', 'label' => 'Explore programme', 'tone' => 'cream', 'tag' => 'Community', 'image' => '/themes/custom/tukofreshi/assets/programme-community-health.png'],
+      ['title' => 'Anticipatory action & climate resilience', 'text' => 'Helping communities prepare for climate, drought and food insecurity pressures.', 'link' => '/programmes/climate-resilience', 'label' => 'Explore programme', 'tone' => 'green', 'tag' => 'Climate', 'image' => '/themes/custom/tukofreshi/assets/programme-food-security.png'],
+      ['title' => 'Monitoring, evaluation, accountability & learning', 'text' => 'Turning information, evidence and feedback into better decisions.', 'link' => '/programmes/meal', 'label' => 'Explore programme', 'tone' => 'orange', 'tag' => 'MEAL', 'image' => '/themes/custom/tukofreshi/assets/programme-meal.png'],
     ]);
+    $page['#categories'] = ['Nutrition', 'Learning', 'Resilience', 'Protection', 'Safeguarding', 'Community', 'Climate', 'MEAL'];
+    return $page;
   }
 
   public function programme(string $slug): array {
     $items = [
-      'product-platforms' => ['Product & web platforms', 'I design and build web experiences that help people understand an organisation and help teams publish with confidence.'],
-      'strategy-systems' => ['Strategy & systems', 'I make the invisible work visible: goals, audiences, workflows, architecture, hosting, security and the next sensible decision.'],
-      'content-knowledge' => ['Content & knowledge', 'I shape the structures behind good content so information stays findable, consistent and useful as a site grows.'],
-      'public-interest' => ['Public-interest technology', 'I am drawn to work that improves access to knowledge, supports community learning or helps mission-driven teams operate better.'],
+      'nutrition-wellbeing' => ['Maternal & child nutrition', 'Supporting healthy beginnings with practical nutrition knowledge, respectful care and stronger connections.', '/themes/custom/tukofreshi/assets/programme-maternal.png'],
+      'nutrition-education' => ['Nutrition education & counselling', 'Making nutrition literacy and healthy choices easier to understand and use.', '/themes/custom/tukofreshi/assets/community-learning.png'],
+      'food-security' => ['Food security & sustainable agriculture', 'Connecting nutritious diets, local food systems and resilient livelihoods.', '/themes/custom/tukofreshi/assets/programme-food-security.png'],
+      'social-protection' => ['Social protection & household resilience', 'Supporting awareness of systems that help households navigate vulnerability.', '/themes/custom/tukofreshi/assets/healthy-kenyan-meal.png'],
+      'child-protection' => ['Child protection & safeguarding', 'Promoting safe, supportive environments and responsible referral awareness.', '/themes/custom/tukofreshi/assets/programme-child-protection.png'],
+      'community-health' => ['Community health empowerment', 'Equipping communities and frontline teams with practical health learning.', '/themes/custom/tukofreshi/assets/programme-community-health.png'],
+      'climate-resilience' => ['Anticipatory action & climate resilience', 'Helping communities prepare for climate, drought and food insecurity pressures.', '/themes/custom/tukofreshi/assets/programme-food-security.png'],
+      'meal' => ['Monitoring, evaluation, accountability & learning', 'Turning evidence, information and feedback into better decisions.', '/themes/custom/tukofreshi/assets/programme-meal.png'],
     ];
-    $item = $items[$slug] ?? ['Selected work', 'A closer look at how I approach thoughtful digital delivery.'];
-    return $this->page('detail', $item[0], 'Selected capability', $item[1], [
-      ['title' => 'Start with the real problem', 'text' => 'Before tools and features, I clarify the audience, the decision the product should support and what success should feel like for the people using it.', 'link' => '/contact', 'label' => 'Discuss a project', 'tone' => 'green'],
-      ['title' => 'Build something people can own', 'text' => 'A successful delivery includes the content model, admin experience, documentation and deployment path—not only the visible interface.', 'link' => '/about', 'label' => 'Read about my approach', 'tone' => 'orange'],
-    ]);
+    $item = $items[$slug] ?? $items['nutrition-wellbeing'];
+    return [
+      '#theme' => 'tukofreshi_programme_detail', '#title' => $this->t($item[0]), '#name' => $this->t($item[0]), '#intro' => $this->t($item[1]), '#image' => $item[2], '#slug' => $slug,
+      '#objectives' => ['Improve access to trusted, practical learning', 'Strengthen local capacity and community voice', 'Connect knowledge with appropriate action and referral pathways'],
+      '#populations' => ['Pregnant and lactating women', 'Parents, caregivers and families', 'Community health promoters and frontline teams', 'County, programme and partner stakeholders'],
+      '#interventions' => ['Accessible education and counselling resources', 'Community conversations and learning sessions', 'Resource libraries, stories and practical tools', 'Evidence, feedback and accountable reporting'],
+      '#activities' => ['Develop and share reviewed learning materials', 'Support community and partner engagement', 'Document learning, progress and context', 'Connect programmes to relevant resources'],
+      '#outcomes' => ['More informed nutrition and wellbeing decisions', 'Stronger community and frontline learning', 'Improved access to useful resources', 'Better visibility of learning and accountability'],
+      '#attached' => ['library' => ['tukofreshi/global']],
+    ];
   }
 
   public function resources(): array {
