@@ -65,6 +65,20 @@
           features.forEach(function (feature) { var cell = cells.find(function (item) { return item.getAttribute('data-county') === feature.name; }); var group = document.createElementNS('http://www.w3.org/2000/svg', 'g'); group.setAttribute('class', 'tf-county-shape' + (cell.classList.contains('is-selected') ? ' is-selected' : '')); feature.geometry.geometries.forEach(function (geometry) { geometry.coordinates.forEach(function (polygon) { polygon.forEach(function (ring) { var path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', ring.map(function (point, pointIndex) { var xy = project(point); return (pointIndex ? 'L' : 'M') + xy[0].toFixed(2) + ' ' + xy[1].toFixed(2); }).join(' ') + ' Z'); group.appendChild(path); }); }); }); group.addEventListener('click', function () { selectCounty(cell); svg.querySelectorAll('.tf-county-shape').forEach(function (item) { item.classList.toggle('is-selected', item === group); }); }); svg.appendChild(group); });
           mapCanvas.insertBefore(svg, mosaic); mosaic.style.display = 'none'; var caption = mapCanvas.querySelector('.tf-map-caption'); if (caption) { caption.textContent = '47 county boundaries · select a county to explore coverage'; }
         }
+        async function renderSingleCountyBoundaryLayer() {
+          try {
+            var response = await fetch('https://raw.githubusercontent.com/r115/keAdminBounds/master/kenyan-counties.geojson');
+            if (!response.ok) { return; }
+            var collection = await response.json(); var features = collection.features; var points = [];
+            function rings(feature) { return feature.geometry.type === 'MultiPolygon' ? feature.geometry.coordinates.reduce(function (all, polygon) { return all.concat(polygon); }, []) : feature.geometry.coordinates; }
+            features.forEach(function (feature) { rings(feature).forEach(function (ring) { ring.forEach(function (point) { points.push(point); }); }); });
+            var xs = points.map(function (point) { return point[0]; }); var ys = points.map(function (point) { return point[1]; }); var minX = Math.min.apply(Math, xs), maxX = Math.max.apply(Math, xs), minY = Math.min.apply(Math, ys), maxY = Math.max.apply(Math, ys);
+            var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'tf-kenya-svg'); svg.setAttribute('viewBox', '0 0 1000 720'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Interactive map of Kenya county boundaries');
+            function project(point) { return [25 + ((point[0] - minX) / (maxX - minX)) * 950, 25 + ((maxY - point[1]) / (maxY - minY)) * 670]; }
+            features.forEach(function (feature) { var name = feature.properties.COUNTY; var cell = cells.find(function (item) { return item.getAttribute('data-county').toLowerCase().replace(/[’']/g, '') === name.toLowerCase().replace(/[’']/g, '') || item.getAttribute('data-county').toLowerCase().replace(/\s/g, '') === name.toLowerCase().replace(/\s/g, ''); }); if (!cell) { return; } var group = document.createElementNS('http://www.w3.org/2000/svg', 'g'); group.setAttribute('class', 'tf-county-shape' + (cell.classList.contains('is-selected') ? ' is-selected' : '')); group.setAttribute('data-county', cell.getAttribute('data-county')); rings(feature).forEach(function (ring) { var path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', ring.map(function (point, pointIndex) { var xy = project(point); return (pointIndex ? 'L' : 'M') + xy[0].toFixed(2) + ' ' + xy[1].toFixed(2); }).join(' ') + ' Z'); group.appendChild(path); }); group.addEventListener('click', function () { selectCounty(cell); svg.querySelectorAll('.tf-county-shape').forEach(function (item) { item.classList.toggle('is-selected', item === group); }); }); svg.appendChild(group); });
+            mapCanvas.insertBefore(svg, mosaic); mosaic.style.display = 'none'; var caption = mapCanvas.querySelector('.tf-map-caption'); if (caption) { caption.textContent = '47 county boundaries · select a county to explore coverage'; }
+          } catch (error) { /* Keep the accessible county directory fallback. */ }
+        }
         function selectCounty(cell) {
           cells.forEach(function (item) { item.classList.toggle('is-selected', item === cell); });
           var fields = { name: 'county-name', status: 'county-status', coverage: 'county-coverage', households: 'county-households', children: 'county-children', activities: 'county-activities', programmes: 'county-programmes', period: 'county-period' };
@@ -81,7 +95,7 @@
         dashboard.querySelector('[data-map-fullscreen]').addEventListener('click', function () { var map = dashboard.querySelector('[data-map-canvas]'); if (map.requestFullscreen) { map.requestFullscreen(); } });
         if (drawerToggle) { drawerToggle.addEventListener('click', function () { var open = filterPanel.classList.toggle('is-open'); drawerToggle.setAttribute('aria-expanded', open ? 'true' : 'false'); }); }
         if (panel && cells[29]) { selectCounty(cells[29]); }
-        renderRealCountyBoundaries();
+        renderSingleCountyBoundaryLayer();
       });
     }
   };
