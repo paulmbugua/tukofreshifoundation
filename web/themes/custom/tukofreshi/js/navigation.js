@@ -79,6 +79,9 @@
             mapCanvas.insertBefore(svg, mosaic); mosaic.style.display = 'none'; var caption = mapCanvas.querySelector('.tf-map-caption'); if (caption) { caption.textContent = '47 county boundaries · select a county to explore coverage'; }
           } catch (error) { /* Keep the accessible county directory fallback. */ }
         }
+        function renderBundledMapImage() {
+          var image = document.createElement('img'); image.className = 'tf-kenya-svg tf-kenya-svg--image'; image.src = '/themes/custom/tukofreshi/assets/kenya-counties.svg'; image.alt = 'Kenya map showing all 47 county boundaries'; image.onload = function () { mapCanvas.insertBefore(image, mosaic); mosaic.style.display = 'none'; var caption = mapCanvas.querySelector('.tf-map-caption'); if (caption) { caption.textContent = '47 county boundaries · use the county directory to explore coverage'; } };
+        }
         function selectCounty(cell) {
           cells.forEach(function (item) { item.classList.toggle('is-selected', item === cell); });
           var fields = { name: 'county-name', status: 'county-status', coverage: 'county-coverage', households: 'county-households', children: 'county-children', activities: 'county-activities', programmes: 'county-programmes', period: 'county-period' };
@@ -95,7 +98,7 @@
         dashboard.querySelector('[data-map-fullscreen]').addEventListener('click', function () { var map = dashboard.querySelector('[data-map-canvas]'); if (map.requestFullscreen) { map.requestFullscreen(); } });
         if (drawerToggle) { drawerToggle.addEventListener('click', function () { var open = filterPanel.classList.toggle('is-open'); drawerToggle.setAttribute('aria-expanded', open ? 'true' : 'false'); }); }
         if (panel && cells[29]) { selectCounty(cells[29]); }
-        renderSingleCountyBoundaryLayer();
+        renderBundledMapImage();
       });
     }
   };
