@@ -1,7 +1,7 @@
 FROM composer:2 AS build
 
 WORKDIR /app
-COPY composer.json ./
+COPY composer.json .gitignore ./
 RUN composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader --ignore-platform-req=ext-gd
 COPY . ./
 
