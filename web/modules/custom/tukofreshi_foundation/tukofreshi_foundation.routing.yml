@@ -1,7 +1,92 @@
 tukofreshi_foundation.dashboard:
   path: '/impact'
   defaults:
-    _controller: '\Drupal\tukofreshi_foundation\Controller\ImpactController::dashboard'
+    _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::impact'
     _title: 'Our impact'
   requirements:
     _permission: 'access content'
+
+tukofreshi_foundation.home:
+  path: '/'
+  defaults:
+    _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::home'
+    _title: 'Tuko Freshi Foundation'
+  requirements:
+    _permission: 'access content'
+
+tukofreshi_foundation.about:
+  path: '/about'
+  defaults:
+    _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::about'
+    _title: 'About us'
+  requirements: { _permission: 'access content' }
+
+tukofreshi_foundation.programmes:
+  path: '/programmes'
+  defaults:
+    _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::programmes'
+    _title: 'Programmes'
+  requirements: { _permission: 'access content' }
+
+tukofreshi_foundation.programme:
+  path: '/programmes/{slug}'
+  defaults:
+    _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::programme'
+  requirements: { _permission: 'access content', slug: '[a-z0-9-]+' }
+
+tukofreshi_foundation.resources:
+  path: '/resources'
+  defaults:
+    _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::resources'
+    _title: 'Knowledge centre'
+  requirements: { _permission: 'access content' }
+
+tukofreshi_foundation.news:
+  path: '/news'
+  defaults:
+    _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::news'
+    _title: 'News and insights'
+  requirements: { _permission: 'access content' }
+
+tukofreshi_foundation.events:
+  path: '/events'
+  defaults:
+    _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::events'
+    _title: 'Events'
+  requirements: { _permission: 'access content' }
+
+tukofreshi_foundation.counties:
+  path: '/counties'
+  defaults:
+    _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::counties'
+    _title: 'County learning'
+  requirements: { _permission: 'access content' }
+
+tukofreshi_foundation.stories:
+  path: '/stories'
+  defaults:
+    _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::stories'
+    _title: 'Stories'
+  requirements: { _permission: 'access content' }
+
+tukofreshi_foundation.contact:
+  path: '/contact'
+  defaults:
+    _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::contact'
+    _title: 'Contact'
+  requirements: { _permission: 'access content' }
+
+tukofreshi_foundation.privacy:
+  path: '/privacy'
+  defaults:
+    _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::privacy'
+    _title: 'Privacy and safeguarding'
+  requirements: { _permission: 'access content' }
+
+tukofreshi_foundation.admin_dashboard:
+  path: '/admin/tukofreshi'
+  defaults:
+    _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::adminDashboard'
+    _title: 'Foundation dashboard'
+  requirements:
+    _permission: 'administer site configuration'
