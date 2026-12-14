@@ -1,0 +1,13 @@
+name: tukofreshifoundation
+type: drupal11
+docroot: web
+php_version: "8.3"
+webserver_type: nginx-fpm
+database:
+  type: mariadb
+  version: "10.11"
+use_dns_when_possible: true
+composer_version: "2"
+web_environment:
+  - DRUPAL_ENVIRONMENT=local
+  - DRUPAL_TRUSTED_HOSTS=^(.+\\.)?tukofreshifoundation\\.co\\.ke$|^localhost$|^127\\.0\\.0\\.1$

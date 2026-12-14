@@ -1,0 +1,11 @@
+name: Tuko Freshi Foundation
+type: module
+description: 'Foundation-specific content model, demo-safe routes, and editorial safeguards.'
+package: Tuko Freshi
+core_version_requirement: '^11'
+dependencies:
+  - drupal:node
+  - drupal:content_moderation
+  - drupal:language
+  - drupal:content_translation
+  - drupal:views

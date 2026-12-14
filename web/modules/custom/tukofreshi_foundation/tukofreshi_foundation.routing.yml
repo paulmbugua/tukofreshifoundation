@@ -1,0 +1,7 @@
+tukofreshi_foundation.dashboard:
+  path: '/impact'
+  defaults:
+    _controller: '\\Drupal\\tukofreshi_foundation\\Controller\\ImpactController::dashboard'
+    _title: 'Our impact'
+  requirements:
+    _permission: 'access content'

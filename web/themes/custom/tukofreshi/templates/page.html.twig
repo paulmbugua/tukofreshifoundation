@@ -1,0 +1,9 @@
+<a class="tf-skip-link" href="#main-content">{{ 'Skip to main content'|t }}</a>
+<header class="tf-header" role="banner">
+  <div class="tf-header-inner">
+    <a class="tf-brand" href="{{ path('<front>') }}" aria-label="{{ 'Tuko Freshi Foundation home'|t }}"><span class="tf-brand-mark">●</span> Tuko Freshi Foundation</a>
+    {{ page.primary_menu }}
+  </div>
+</header>
+<main id="main-content" tabindex="-1">{{ page.content }}</main>
+<footer class="tf-footer" role="contentinfo">{{ page.footer }}</footer>

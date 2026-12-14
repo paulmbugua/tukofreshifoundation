@@ -1,0 +1,8 @@
+tunnel: replace-with-tunnel-uuid
+credentials-file: /etc/cloudflared/credentials.json
+ingress:
+  - hostname: tukofreshifoundation.co.ke
+    service: http://web:80
+  - hostname: admin.tukofreshifoundation.co.ke
+    service: http://web:80
+  - service: http_status:404

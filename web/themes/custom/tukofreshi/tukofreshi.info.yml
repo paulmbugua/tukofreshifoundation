@@ -1,0 +1,12 @@
+name: Tuko Freshi
+type: theme
+base theme: false
+description: 'Provisional accessible public theme for Tuko Freshi Foundation.'
+core_version_requirement: '^11'
+libraries:
+  - tukofreshi/global
+regions:
+  header: Header
+  primary_menu: Primary menu
+  content: Content
+  footer: Footer
