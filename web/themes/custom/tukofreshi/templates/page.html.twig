@@ -1,17 +1,17 @@
 <a class="tf-skip-link" href="#main-content">{{ 'Skip to main content'|t }}</a>
 <header class="tf-header" role="banner">
   <div class="tf-header-inner">
-    <a class="tf-brand" href="{{ path('<front>') }}" aria-label="{{ 'Tuko Freshi Foundation home'|t }}">
+    <a class="tf-brand" href="{{ path('<front>') }}" aria-label="{{ 'Paul Mbugua home'|t }}">
       <img src="{{ base_path ~ directory }}/assets/logo.svg" alt="" width="188" height="48">
     </a>
     <button class="tf-menu-toggle" type="button" aria-expanded="false" aria-controls="tf-navigation">{{ 'Menu'|t }}</button>
     <nav id="tf-navigation" class="tf-navigation" aria-label="{{ 'Primary navigation'|t }}">
       <a href="{{ path('<front>') }}">{{ 'Home'|t }}</a>
       <a href="/about">{{ 'About'|t }}</a>
-      <a href="/programmes">{{ 'Programmes'|t }}</a>
-      <a href="/resources">{{ 'Knowledge centre'|t }}</a>
-      <a href="/counties">{{ 'County learning'|t }}</a>
-      <a href="/news">{{ 'News'|t }}</a>
+      <a href="/programmes">{{ 'What I do'|t }}</a>
+      <a href="/resources">{{ 'Writing & notes'|t }}</a>
+      <a href="/counties">{{ 'Context'|t }}</a>
+      <a href="/news">{{ 'Journal'|t }}</a>
       <a class="tf-nav-cta" href="/contact">{{ 'Talk to us'|t }}</a>
     </nav>
   </div>
@@ -19,9 +19,9 @@
 <main id="main-content" tabindex="-1">{{ page.content }}</main>
 <footer class="tf-footer" role="contentinfo">
   <div class="tf-footer-grid">
-    <div><img src="{{ base_path ~ directory }}/assets/logo-inverse.svg" alt="Tuko Freshi Foundation" width="188" height="48"><p>Nutrition, health and social learning for thriving communities.</p></div>
-    <div><h2>{{ 'Explore'|t }}</h2><a href="/programmes">{{ 'Programmes'|t }}</a><a href="/resources">{{ 'Knowledge centre'|t }}</a><a href="/impact">{{ 'Impact & learning'|t }}</a></div>
-    <div><h2>{{ 'Connect'|t }}</h2><a href="/events">{{ 'Events'|t }}</a><a href="/stories">{{ 'Stories'|t }}</a><a href="/contact">{{ 'Contact'|t }}</a></div>
+    <div><img src="{{ base_path ~ directory }}/assets/logo-inverse.svg" alt="Paul Mbugua" width="188" height="48"><p>Digital products, systems and thoughtful delivery.</p></div>
+    <div><h2>{{ 'Explore'|t }}</h2><a href="/programmes">{{ 'What I do'|t }}</a><a href="/stories">{{ 'Selected work'|t }}</a><a href="/resources">{{ 'Writing & notes'|t }}</a></div>
+    <div><h2>{{ 'Connect'|t }}</h2><a href="/events">{{ 'Collaboration'|t }}</a><a href="/about">{{ 'About me'|t }}</a><a href="/contact">{{ 'Contact'|t }}</a></div>
   </div>
-  <div class="tf-footer-bottom"><span>© {{ 'now'|date('Y') }} Tuko Freshi Foundation</span><span><a href="/privacy">Privacy and safeguarding</a> · <a href="/user/login">Editorial login</a></span></div>
+  <div class="tf-footer-bottom"><span>© {{ 'now'|date('Y') }} Paul Mbugua</span><span><a href="/privacy">Privacy and trust</a></span></div>
 </footer>

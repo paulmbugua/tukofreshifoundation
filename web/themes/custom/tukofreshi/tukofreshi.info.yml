@@ -1,7 +1,7 @@
-name: Tuko Freshi
+name: Paul Mbugua
 type: theme
 base theme: false
-description: 'Provisional accessible public theme for Tuko Freshi Foundation.'
+description: 'Accessible personal profile and portfolio theme for Paul Mbugua.'
 core_version_requirement: '^11'
 libraries:
   - tukofreshi/global

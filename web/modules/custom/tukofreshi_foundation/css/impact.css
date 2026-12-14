@@ -1,8 +1,0 @@
-.tf-impact { background: #fffbf2; color: #17251c; padding: 4rem 1.25rem; }
-.tf-shell { max-width: 72rem; margin: 0 auto; }
-.tf-eyebrow { color: #166534; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.tf-demo-notice { border-left: .25rem solid #f59e0b; background: #fff7df; padding: 1rem; }
-.tf-impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 2rem 0; }
-.tf-impact-card { background: #fff; border: 1px solid #dbe5dc; border-radius: .75rem; padding: 1.5rem; box-shadow: 0 .5rem 1.5rem rgba(20,83,45,.08); }
-.tf-impact-card strong { display: block; color: #166534; font-size: 2.5rem; line-height: 1.1; margin: .5rem 0; }
-.tf-impact-label { display: block; font-weight: 700; }

@@ -5,10 +5,6 @@ declare(strict_types=1);
 /** Implements hook_theme(). */
 function tukofreshi_foundation_theme(): array {
   return [
-    'tukofreshi_impact_dashboard' => [
-      'variables' => ['title' => NULL, 'demo_notice' => NULL, 'indicators' => []],
-      'template' => 'tukofreshi-impact-dashboard',
-    ],
     'tukofreshi_site_page' => [
       'variables' => ['title' => NULL, 'page_type' => 'standard', 'eyebrow' => NULL, 'intro' => NULL, 'cards' => [], 'stats' => [], 'notice' => ''],
       'template' => 'tukofreshi-site-page',

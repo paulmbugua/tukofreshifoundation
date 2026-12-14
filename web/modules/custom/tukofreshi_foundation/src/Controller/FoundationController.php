@@ -6,148 +6,130 @@ namespace Drupal\tukofreshi_foundation\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
 
-/**
- * Client-ready demonstration pages for the Tuko Freshi Foundation.
- *
- * All programme metrics and examples are deliberately labelled synthetic until
- * the Foundation supplies reviewed, publishable data.
- */
+/** Personal profile and portfolio pages for Paul Mbugua. */
 final class FoundationController extends ControllerBase {
-
   public function home(): array {
-    return $this->page('home', 'Nutrition knowledge for thriving communities', 'Healthy families. Stronger communities.', 'Tuko Freshi Foundation works with communities and partners to make practical nutrition, maternal wellbeing and food security knowledge easier to understand and act on.', [
-      ['title' => 'Nutrition & wellbeing', 'text' => 'Practical, culturally relevant information for caregivers, community health promoters and families.', 'link' => '/programmes/nutrition-wellbeing', 'label' => 'Explore the programme', 'tone' => 'green'],
-      ['title' => 'Food security', 'text' => 'Learning that connects resilient food systems, livelihoods and healthy diets.', 'link' => '/programmes/food-security', 'label' => 'See our approach', 'tone' => 'orange'],
-      ['title' => 'Knowledge centre', 'text' => 'Browse guides, stories, tools and learning resources prepared for real-world use.', 'link' => '/resources', 'label' => 'Visit the knowledge centre', 'tone' => 'cream'],
+    return $this->page('home', 'Paul Mbugua', 'Digital products with purpose', 'I build useful digital platforms, reliable systems and clear experiences for people, teams and mission-driven organisations.', [
+      ['title' => 'Product & web platforms', 'text' => 'From the first content model to the final deployment, I turn complex ideas into clear, maintainable digital products.', 'link' => '/programmes/product-platforms', 'label' => 'Explore this work', 'tone' => 'green'],
+      ['title' => 'Strategy & systems', 'text' => 'I connect business goals, user needs and technical decisions so teams can move from scattered effort to a working system.', 'link' => '/programmes/strategy-systems', 'label' => 'See my approach', 'tone' => 'orange'],
+      ['title' => 'Learning & public interest', 'text' => 'I care about technology that improves access to knowledge, strengthens communities and leaves teams more capable.', 'link' => '/programmes/public-interest', 'label' => 'Read the perspective', 'tone' => 'cream'],
     ], [
-      ['label' => 'Counties in demonstration model', 'value' => '25', 'note' => 'Synthetic placeholder'],
-      ['label' => 'Learning resources', 'value' => '20+', 'note' => 'Demonstration catalogue'],
-      ['label' => 'Languages planned', 'value' => '2', 'note' => 'English + Kiswahili'],
-    ], 'Demonstration content is clearly marked and must be reviewed before publication.');
+      ['label' => 'Core practice', 'value' => '01', 'note' => 'Strategy → design → delivery'],
+      ['label' => 'Focus areas', 'value' => '04', 'note' => 'Products, systems, content, learning'],
+      ['label' => 'Best collaboration', 'value' => 'Human', 'note' => 'Curious teams with meaningful work'],
+    ]);
   }
 
   public function about(): array {
-    return $this->page('about', 'About Tuko Freshi Foundation', 'Who we are', 'A practical platform for nutrition, health and social learning—designed around dignity, evidence and community voice.', [
-      ['title' => 'Our purpose', 'text' => 'We make trusted, accessible knowledge easier to find, understand and use across Kenya. The platform brings together public education, programme learning and accountability.', 'link' => '#purpose', 'label' => 'Our purpose', 'tone' => 'green'],
-      ['title' => 'How we work', 'text' => 'We listen to communities, support frontline teams, document what is learned and make evidence easier for partners to use responsibly.', 'link' => '#approach', 'label' => 'Our approach', 'tone' => 'orange'],
-      ['title' => 'Our safeguards', 'text' => 'No beneficiary-identifying data belongs in this demonstration. Content follows review, source and verification controls before it can be published.', 'link' => '#safeguards', 'label' => 'Read our safeguards', 'tone' => 'cream'],
+    return $this->page('about', 'About me', 'A builder who stays curious', 'I work at the intersection of technology, communication and practical delivery. My favourite projects make something difficult feel clear, useful and possible.', [
+      ['title' => 'How I work', 'text' => 'I listen first, make the problem visible, build in small useful steps and leave behind systems that people can understand and own.', 'link' => '#approach', 'label' => 'My approach', 'tone' => 'green'],
+      ['title' => 'What I value', 'text' => 'Clarity over noise. Accessibility over exclusion. Good documentation over hidden knowledge. Steady progress over performative complexity.', 'link' => '#values', 'label' => 'My values', 'tone' => 'orange'],
+      ['title' => 'Where I am going', 'text' => 'Toward more thoughtful digital work: products that respect people, infrastructure that is dependable and stories that help good work travel further.', 'link' => '/contact', 'label' => 'Start a conversation', 'tone' => 'cream'],
     ]);
   }
 
   public function programmes(): array {
-    return $this->page('listing', 'Programmes', 'Our work', 'A growing portfolio of learning and action areas for healthier, more resilient communities.', [
-      ['title' => 'Nutrition & maternal wellbeing', 'text' => 'Caregiver-friendly learning on maternal nutrition, infant and young child wellbeing, and referral-aware community education.', 'link' => '/programmes/nutrition-wellbeing', 'label' => 'View programme', 'tone' => 'green', 'tag' => 'Core programme'],
-      ['title' => 'Food security & resilient livelihoods', 'text' => 'Knowledge that connects food access, diverse diets, household resilience and locally relevant solutions.', 'link' => '/programmes/food-security', 'label' => 'View programme', 'tone' => 'orange', 'tag' => 'Core programme'],
-      ['title' => 'Community learning & accountability', 'text' => 'Spaces for frontline workers, counties and partners to share experience, ask better questions and act on learning.', 'link' => '/programmes/community-learning', 'label' => 'View programme', 'tone' => 'cream', 'tag' => 'Core programme'],
+    return $this->page('listing', 'What I do', 'Capabilities', 'I help ideas become digital products that are easier to use, easier to manage and easier to grow.', [
+      ['title' => 'Product & web platforms', 'text' => 'Websites, portals and content platforms with strong information architecture, accessible interfaces and a practical publishing workflow.', 'link' => '/programmes/product-platforms', 'label' => 'View capability', 'tone' => 'green', 'tag' => 'Build'],
+      ['title' => 'Strategy & systems', 'text' => 'Technical direction, workflow mapping, deployment planning and the decisions that keep a project healthy after launch.', 'link' => '/programmes/strategy-systems', 'label' => 'View capability', 'tone' => 'orange', 'tag' => 'Shape'],
+      ['title' => 'Content & knowledge', 'text' => 'Content models, editorial systems and information that help the right people find and use what they need.', 'link' => '/programmes/content-knowledge', 'label' => 'View capability', 'tone' => 'cream', 'tag' => 'Clarify'],
+      ['title' => 'Public-interest technology', 'text' => 'Digital work for foundations, community initiatives and teams trying to create a more useful public internet.', 'link' => '/programmes/public-interest', 'label' => 'View capability', 'tone' => 'green', 'tag' => 'Contribute'],
     ]);
   }
 
   public function programme(string $slug): array {
-    $titles = [
-      'nutrition-wellbeing' => ['Nutrition & maternal wellbeing', 'Supporting healthy choices, respectful care and informed community action.'],
-      'food-security' => ['Food security & resilient livelihoods', 'Connecting nutritious diets with resilient households, food systems and local knowledge.'],
-      'community-learning' => ['Community learning & accountability', 'Turning experience into shared learning that improves programmes and strengthens accountability.'],
+    $items = [
+      'product-platforms' => ['Product & web platforms', 'I design and build web experiences that help people understand an organisation and help teams publish with confidence.'],
+      'strategy-systems' => ['Strategy & systems', 'I make the invisible work visible: goals, audiences, workflows, architecture, hosting, security and the next sensible decision.'],
+      'content-knowledge' => ['Content & knowledge', 'I shape the structures behind good content so information stays findable, consistent and useful as a site grows.'],
+      'public-interest' => ['Public-interest technology', 'I am drawn to work that improves access to knowledge, supports community learning or helps mission-driven teams operate better.'],
     ];
-    $item = $titles[$slug] ?? ['Programme overview', 'A Tuko Freshi Foundation learning area.'];
-    return $this->page('detail', $item[0], 'Programme area', $item[1], [
-      ['title' => 'What this area supports', 'text' => 'This demonstration page is structured for an editorial team to add reviewed programme descriptions, approved resources, partners and learning updates without exposing personal or sensitive beneficiary information.', 'link' => '/resources', 'label' => 'Browse resources', 'tone' => 'green'],
-      ['title' => 'Learning in practice', 'text' => 'Programme teams can publish evidence notes, events, stories and county learning through the admin dashboard after review.', 'link' => '/events', 'label' => 'See learning events', 'tone' => 'orange'],
+    $item = $items[$slug] ?? ['Selected work', 'A closer look at how I approach thoughtful digital delivery.'];
+    return $this->page('detail', $item[0], 'Selected capability', $item[1], [
+      ['title' => 'Start with the real problem', 'text' => 'Before tools and features, I clarify the audience, the decision the product should support and what success should feel like for the people using it.', 'link' => '/contact', 'label' => 'Discuss a project', 'tone' => 'green'],
+      ['title' => 'Build something people can own', 'text' => 'A successful delivery includes the content model, admin experience, documentation and deployment path—not only the visible interface.', 'link' => '/about', 'label' => 'Read about my approach', 'tone' => 'orange'],
     ]);
   }
 
   public function resources(): array {
-    return $this->page('listing', 'Knowledge centre', 'Learn, use, share', 'Practical resources for caregivers, community health promoters, programme teams, county officers and partners.', [
-      ['title' => 'Caregiver learning guide', 'text' => 'A demonstration resource placeholder for family-friendly nutrition learning.', 'link' => '#', 'label' => 'Preview resource', 'tone' => 'green', 'tag' => 'Guide · Synthetic'],
-      ['title' => 'Community session toolkit', 'text' => 'A structured placeholder for facilitation notes, discussion prompts and referral-aware signposting.', 'link' => '#', 'label' => 'Preview resource', 'tone' => 'orange', 'tag' => 'Toolkit · Synthetic'],
-      ['title' => 'County learning brief', 'text' => 'A demonstration brief showing how evidence and context can be presented without personal data.', 'link' => '/impact', 'label' => 'View learning', 'tone' => 'cream', 'tag' => 'Brief · Synthetic'],
+    return $this->page('listing', 'Writing & notes', 'Ideas in progress', 'Short reflections on building products, working with content and keeping technology useful.', [
+      ['title' => 'The quiet power of a good content model', 'text' => 'Why the structure behind a website shapes every experience that comes after it.', 'link' => '#', 'label' => 'Read note', 'tone' => 'green', 'tag' => 'Product thinking'],
+      ['title' => 'Shipping is part of the product', 'text' => 'A practical view of deployment, reliability and the small operational details that protect trust.', 'link' => '#', 'label' => 'Read note', 'tone' => 'orange', 'tag' => 'Systems'],
+      ['title' => 'Designing for the person who maintains it', 'text' => 'The admin interface, documentation and workflow deserve the same care as the public page.', 'link' => '#', 'label' => 'Read note', 'tone' => 'cream', 'tag' => 'Practice'],
     ]);
   }
 
   public function news(): array {
-    return $this->page('listing', 'News & insights', 'What we are learning', 'Updates, evidence notes and reflections from the Foundation’s work.', [
-      ['title' => 'Building a safer nutrition knowledge service', 'text' => 'How editorial review, source tracking and accessible design shape this demonstration platform.', 'link' => '#', 'label' => 'Read insight', 'tone' => 'green', 'tag' => 'Insight · Demonstration'],
-      ['title' => 'From community questions to programme learning', 'text' => 'A placeholder story for reviewed learning from community engagement.', 'link' => '#', 'label' => 'Read insight', 'tone' => 'orange', 'tag' => 'Learning · Synthetic'],
-      ['title' => 'Why evidence status matters', 'text' => 'A clear distinction between verified reporting and illustrative data protects trust.', 'link' => '/impact', 'label' => 'See the impact view', 'tone' => 'cream', 'tag' => 'Practice note'],
+    return $this->page('listing', 'Journal', 'Recent thinking', 'A running record of what I am learning, building and paying attention to.', [
+      ['title' => 'Making a public-facing platform feel human', 'text' => 'A note on voice, navigation and the details that make a site feel welcoming.', 'link' => '#', 'label' => 'Read journal entry', 'tone' => 'green', 'tag' => 'Design'],
+      ['title' => 'From idea to a live service', 'text' => 'What changes when a project moves from a local build into a real production environment.', 'link' => '#', 'label' => 'Read journal entry', 'tone' => 'orange', 'tag' => 'Delivery'],
+      ['title' => 'Learning in public, responsibly', 'text' => 'How to share progress without losing care, context or respect for the people involved.', 'link' => '#', 'label' => 'Read journal entry', 'tone' => 'cream', 'tag' => 'Reflection'],
     ]);
   }
 
   public function events(): array {
-    return $this->page('listing', 'Events & opportunities', 'Connect and learn', 'Find learning sessions, community conversations and partner briefings. Dates shown here are demonstration content.', [
-      ['title' => 'Community nutrition learning session', 'text' => 'Online demonstration session · 18 July 2026 · 10:00 EAT', 'link' => '#', 'label' => 'Event details', 'tone' => 'green', 'tag' => 'Synthetic event'],
-      ['title' => 'County learning exchange', 'text' => 'Nakuru · 05 August 2026 · Programme teams and county officers', 'link' => '#', 'label' => 'Event details', 'tone' => 'orange', 'tag' => 'Synthetic event'],
-      ['title' => 'Partner knowledge clinic', 'text' => 'Online demonstration clinic · 22 August 2026 · 14:00 EAT', 'link' => '#', 'label' => 'Event details', 'tone' => 'cream', 'tag' => 'Synthetic event'],
+    return $this->page('listing', 'Speaking & collaboration', 'Let’s make something useful', 'I am open to thoughtful conversations, product reviews, collaborative builds and opportunities to share what I am learning.', [
+      ['title' => 'Project conversations', 'text' => 'A focused conversation about a product idea, digital challenge or platform that needs a clearer next step.', 'link' => '/contact', 'label' => 'Book a conversation', 'tone' => 'green', 'tag' => 'Available'],
+      ['title' => 'Build reviews', 'text' => 'A second pair of eyes on your information architecture, publishing workflow or deployment plan.', 'link' => '/contact', 'label' => 'Request a review', 'tone' => 'orange', 'tag' => 'Available'],
+      ['title' => 'Community learning', 'text' => 'Conversations about technology, content and the practical work of building for people.', 'link' => '/contact', 'label' => 'Invite me', 'tone' => 'cream', 'tag' => 'Conversation'],
     ]);
   }
 
   public function counties(): array {
-    return $this->page('listing', 'County learning', 'Local context matters', 'Explore a demonstration county view designed for reviewed profiles, indicators and learning notes.', [
-      ['title' => 'Laikipia', 'text' => 'Demonstration profile · context, learning priorities and approved indicators will appear here.', 'link' => '/impact', 'label' => 'View profile', 'tone' => 'green', 'tag' => 'Synthetic profile'],
-      ['title' => 'Kisumu', 'text' => 'Demonstration profile · community learning and food security themes.', 'link' => '/impact', 'label' => 'View profile', 'tone' => 'orange', 'tag' => 'Synthetic profile'],
-      ['title' => 'Turkana', 'text' => 'Demonstration profile · context-sensitive learning and resilience themes.', 'link' => '/impact', 'label' => 'View profile', 'tone' => 'cream', 'tag' => 'Synthetic profile'],
+    return $this->page('listing', 'Work in context', 'The environments that shape my work', 'Good digital work responds to place, people, language, connectivity and the realities of the teams who will carry it forward.', [
+      ['title' => 'East African perspective', 'text' => 'Building for audiences whose context deserves to be understood rather than flattened into a generic template.', 'link' => '/about', 'label' => 'Read my perspective', 'tone' => 'green', 'tag' => 'Context'],
+      ['title' => 'Mission-driven teams', 'text' => 'Working with organisations that need their digital presence to support trust, learning and practical action.', 'link' => '/contact', 'label' => 'Start a conversation', 'tone' => 'orange', 'tag' => 'Collaboration'],
+      ['title' => 'The real-world web', 'text' => 'Reliable, maintainable and accessible experiences for the people who use them every day.', 'link' => '/programmes/product-platforms', 'label' => 'See the capability', 'tone' => 'cream', 'tag' => 'Practice'],
     ]);
   }
 
   public function stories(): array {
-    return $this->page('listing', 'Stories from learning', 'People and practice', 'Stories will be published only with appropriate consent, safeguarding review and removal of identifying information.', [
-      ['title' => 'A community conversation that changed the question', 'text' => 'A synthetic story placeholder showing the editorial structure for a learning story.', 'link' => '#', 'label' => 'Read story', 'tone' => 'green', 'tag' => 'Synthetic story'],
-      ['title' => 'Learning with frontline teams', 'text' => 'A synthetic story placeholder for programme learning and reflection.', 'link' => '#', 'label' => 'Read story', 'tone' => 'orange', 'tag' => 'Synthetic story'],
+    return $this->page('listing', 'Selected work', 'Things I have been thinking about', 'A portfolio grows through useful work. This space is ready for projects, case studies and lessons learned.', [
+      ['title' => 'Tuko Freshi Foundation platform', 'text' => 'A content-led foundation platform bringing together a clear public presence, editorial tools and a reliable production path.', 'link' => '/', 'label' => 'View the platform', 'tone' => 'green', 'tag' => 'Featured project'],
+      ['title' => 'Content systems that scale', 'text' => 'A case study space for the structures, workflows and decisions behind durable digital products.', 'link' => '/contact', 'label' => 'Discuss a case study', 'tone' => 'orange', 'tag' => 'Coming next'],
     ]);
   }
 
   public function contact(): array {
-    return $this->page('contact', 'Talk to us', 'Stay connected', 'Have a question about the platform, a resource suggestion or a partnership enquiry? Use the contact details provided by the Foundation team.', [
-      ['title' => 'General enquiries', 'text' => 'Email: hello@tukofreshifoundation.co.ke', 'link' => 'mailto:hello@tukofreshifoundation.co.ke', 'label' => 'Send an email', 'tone' => 'green'],
-      ['title' => 'Safeguarding and privacy', 'text' => 'Do not include beneficiary names, health information or other sensitive personal data in a public enquiry.', 'link' => '/privacy', 'label' => 'Read privacy note', 'tone' => 'orange'],
+    return $this->page('contact', 'Let’s talk', 'Have a project in mind?', 'Tell me what you are trying to make clearer, more useful or more possible. I will respond with the next sensible step.', [
+      ['title' => 'Email', 'text' => 'hello@tukofreshifoundation.co.ke', 'link' => 'mailto:hello@tukofreshifoundation.co.ke', 'label' => 'Send an email', 'tone' => 'green'],
+      ['title' => 'Build something meaningful', 'text' => 'Share the context, what is not working and what a good outcome would look like. No polished brief required.', 'link' => 'mailto:hello@tukofreshifoundation.co.ke?subject=Project%20conversation', 'label' => 'Start a project conversation', 'tone' => 'orange'],
     ]);
   }
 
   public function privacy(): array {
-    return $this->page('standard', 'Privacy, safeguarding & trust', 'Our promise', 'This demonstration platform is designed to share learning without collecting beneficiary-identifying or sensitive health information.', [
-      ['title' => 'Privacy by design', 'text' => 'Do not submit names, contact details, medical information, child-identifying data or case details through demonstration forms or public enquiries.', 'link' => '#privacy', 'label' => 'Privacy principles', 'tone' => 'green'],
-      ['title' => 'Safeguarding', 'text' => 'Stories and images require appropriate consent and review. Identifying details must be removed unless a documented, approved basis exists.', 'link' => '#safeguarding', 'label' => 'Safeguarding principles', 'tone' => 'orange'],
-    ]);
+    return $this->page('standard', 'Privacy & trust', 'A respectful web presence', 'This site only needs the information required to respond to a conversation. Please do not send confidential personal, health or financial information by email.');
   }
 
   public function impact(): array {
-    return $this->page('standard', 'Impact & learning', 'Evidence and learning', 'A transparent view of how the Foundation will organise reviewed county profiles, indicators and learning over time.', [
-      ['title' => 'County learning profiles', 'text' => 'Profiles will combine approved context, sources and learning priorities without exposing personal information.', 'link' => '/counties', 'label' => 'Explore county learning', 'tone' => 'green'],
-      ['title' => 'Indicator register', 'text' => 'Indicators will include a reporting period, source, verification status and reviewer before publication.', 'link' => '/admin/tukofreshi', 'label' => 'Open editorial dashboard', 'tone' => 'orange'],
-      ['title' => 'Evidence notes', 'text' => 'Short, accessible learning notes make programme experience useful to communities and partners.', 'link' => '/news', 'label' => 'Read insights', 'tone' => 'cream'],
+    return $this->page('standard', 'Profile at a glance', 'What I bring', 'A compact view of the practice behind the work: thoughtful strategy, capable delivery and clear communication.', [
+      ['title' => 'Think clearly', 'text' => 'Turn a broad challenge into a useful brief, an understandable structure and a practical plan.', 'link' => '/programmes/strategy-systems', 'label' => 'Strategy & systems', 'tone' => 'green'],
+      ['title' => 'Build carefully', 'text' => 'Create accessible, maintainable digital products with a dependable path from local work to production.', 'link' => '/programmes/product-platforms', 'label' => 'Product & platforms', 'tone' => 'orange'],
+      ['title' => 'Leave teams stronger', 'text' => 'Document decisions, improve workflows and make the next person’s work easier.', 'link' => '/about', 'label' => 'How I work', 'tone' => 'cream'],
     ], [
-      ['label' => 'Counties represented', 'value' => '25', 'note' => 'Synthetic demonstration profiles'],
-      ['label' => 'Nutrition resources', 'value' => '20+', 'note' => 'Synthetic demonstration records'],
-      ['label' => 'Reporting period', 'value' => '2026', 'note' => 'Illustrative only'],
-    ], 'All figures on this page are synthetic placeholders pending verified Foundation reporting.');
+      ['label' => 'Practice', 'value' => '01', 'note' => 'Clear thinking, useful making'],
+      ['label' => 'Strength', 'value' => 'Human', 'note' => 'Technology with context'],
+      ['label' => 'Next step', 'value' => 'Talk', 'note' => 'Bring me the question'],
+    ]);
   }
 
   public function adminDashboard(): array {
     return [
-      '#theme' => 'tukofreshi_admin_dashboard',
-      '#title' => $this->t('Foundation dashboard'),
-      '#attached' => ['library' => ['tukofreshi/global']],
+      '#theme' => 'tukofreshi_admin_dashboard', '#title' => $this->t('Profile dashboard'), '#attached' => ['library' => ['tukofreshi/global']],
       '#cards' => [
-        ['title' => 'Content workspace', 'text' => 'Create, review and publish stories, resources, events and programme updates.', 'link' => '/admin/content', 'label' => 'Manage content', 'tone' => 'green'],
-        ['title' => 'Structure & fields', 'text' => 'Manage content types, taxonomies, media and editorial configuration.', 'link' => '/admin/structure', 'label' => 'Open structure', 'tone' => 'orange'],
-        ['title' => 'Moderation workflow', 'text' => 'Use Draft → Review → Approved → Published → Archived as the editorial path.', 'link' => '/admin/config/workflow', 'label' => 'Review workflow', 'tone' => 'cream'],
-        ['title' => 'Impact & learning', 'text' => 'Review the public impact view. All current figures are visibly synthetic.', 'link' => '/impact', 'label' => 'Preview impact', 'tone' => 'green'],
-        ['title' => 'Site health', 'text' => 'Check status reports, logs, performance and configuration before handover.', 'link' => '/admin/reports/status', 'label' => 'Check site health', 'tone' => 'orange'],
-        ['title' => 'Configuration', 'text' => 'Manage language, appearance, permissions and system settings.', 'link' => '/admin/config', 'label' => 'Open configuration', 'tone' => 'cream'],
+        ['title' => 'Content workspace', 'text' => 'Create and organise portfolio entries, journal notes, resources and profile updates.', 'link' => '/admin/content', 'label' => 'Manage content', 'tone' => 'green'],
+        ['title' => 'Site structure', 'text' => 'Manage content types, media, menus and the shape of the public profile.', 'link' => '/admin/structure', 'label' => 'Open structure', 'tone' => 'orange'],
+        ['title' => 'Public preview', 'text' => 'Review the public profile, selected work and contact journey before sharing a release.', 'link' => '/', 'label' => 'View public site', 'tone' => 'cream'],
+        ['title' => 'Site health', 'text' => 'Check status reports, logs, performance and configuration before handover.', 'link' => '/admin/reports/status', 'label' => 'Check site health', 'tone' => 'green'],
+        ['title' => 'People & access', 'text' => 'Manage editorial accounts and keep administration separate from the public experience.', 'link' => '/admin/people', 'label' => 'Manage access', 'tone' => 'orange'],
+        ['title' => 'Configuration', 'text' => 'Manage appearance, language, permissions and system settings.', 'link' => '/admin/config', 'label' => 'Open configuration', 'tone' => 'cream'],
       ],
-      '#notice' => 'Editorial reminder: do not publish unverified indicators, unsupported partner claims, health advice without review, or beneficiary-identifying information.',
+      '#notice' => 'Publishing standard: keep the voice clear, the facts supportable, the images authorised and the experience accessible.',
     ];
   }
 
   private function page(string $type, string $title, string $eyebrow, string $intro, array $cards = [], array $stats = [], string $notice = ''): array {
-    return [
-      '#theme' => 'tukofreshi_site_page',
-      '#title' => $this->t($title),
-      '#page_type' => $type,
-      '#eyebrow' => $this->t($eyebrow),
-      '#intro' => $this->t($intro),
-      '#cards' => $cards,
-      '#stats' => $stats,
-      '#notice' => $notice,
-      '#attached' => ['library' => ['tukofreshi/global']],
-    ];
+    return ['#theme' => 'tukofreshi_site_page', '#title' => $this->t($title), '#page_type' => $type, '#eyebrow' => $this->t($eyebrow), '#intro' => $this->t($intro), '#cards' => $cards, '#stats' => $stats, '#notice' => $notice, '#attached' => ['library' => ['tukofreshi/global']]];
   }
 }
+
