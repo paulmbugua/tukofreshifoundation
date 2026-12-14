@@ -2,7 +2,7 @@ FROM composer:2 AS build
 
 WORKDIR /app
 COPY composer.json ./
-RUN composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader
+RUN composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader --ignore-platform-req=ext-gd
 COPY . ./
 
 FROM drupal:11-apache
