@@ -9,15 +9,16 @@ use Drupal\Core\Controller\ControllerBase;
 /** Personal profile and portfolio pages for Paul Mbugua. */
 final class FoundationController extends ControllerBase {
   public function home(): array {
-    return $this->page('home', 'Paul Mbugua', 'Digital products with purpose', 'I build useful digital platforms, reliable systems and clear experiences for people, teams and mission-driven organisations.', [
-      ['title' => 'Product & web platforms', 'text' => 'From the first content model to the final deployment, I turn complex ideas into clear, maintainable digital products.', 'link' => '/programmes/product-platforms', 'label' => 'Explore this work', 'tone' => 'green'],
-      ['title' => 'Strategy & systems', 'text' => 'I connect business goals, user needs and technical decisions so teams can move from scattered effort to a working system.', 'link' => '/programmes/strategy-systems', 'label' => 'See my approach', 'tone' => 'orange'],
-      ['title' => 'Learning & public interest', 'text' => 'I care about technology that improves access to knowledge, strengthens communities and leaves teams more capable.', 'link' => '/programmes/public-interest', 'label' => 'Read the perspective', 'tone' => 'cream'],
+    return $this->page('home', 'Nourishing Lives. Empowering Communities.', 'Tuko Freshi Foundation', 'We work toward healthier families and stronger communities through nutrition education, maternal and child wellbeing, food security and practical community learning.', [
+      ['title' => 'Maternal & child nutrition', 'text' => 'Supporting families with accessible, respectful nutrition knowledge from pregnancy through early childhood.', 'link' => '/programmes/nutrition-wellbeing', 'label' => 'Explore the programme', 'tone' => 'green'],
+      ['title' => 'Community health', 'text' => 'Equipping communities and frontline teams with learning that helps turn knowledge into action.', 'link' => '/programmes/community-learning', 'label' => 'Learn about our approach', 'tone' => 'orange'],
+      ['title' => 'Food security & resilience', 'text' => 'Connecting nutritious diets, local food systems and household resilience for a healthier future.', 'link' => '/programmes/food-security', 'label' => 'Discover our work', 'tone' => 'cream'],
     ], [
-      ['label' => 'Core practice', 'value' => '01', 'note' => 'Strategy → design → delivery'],
-      ['label' => 'Focus areas', 'value' => '04', 'note' => 'Products, systems, content, learning'],
-      ['label' => 'Best collaboration', 'value' => 'Human', 'note' => 'Curious teams with meaningful work'],
-    ]);
+      ['label' => 'Counties represented', 'value' => '25', 'note' => 'Illustrative reporting view'],
+      ['label' => 'Nutrition resources', 'value' => '20+', 'note' => 'Curated learning library'],
+      ['label' => 'Languages', 'value' => '2', 'note' => 'English and Kiswahili'],
+      ['label' => 'Community focus', 'value' => '1', 'note' => 'Dignity at the centre'],
+    ], 'Figures on this page are clearly identified as demonstration data until verified Foundation reporting is available.');
   }
 
   public function about(): array {
