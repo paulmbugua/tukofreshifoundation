@@ -3,8 +3,8 @@
   <head>
     <head-placeholder token="{{ placeholder_token }}">
     <title>{{ head_title|safe_join(' | ') }}</title>
-    <link rel="icon" href="{{ base_path ~ directory }}/assets/favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="{{ base_path ~ directory }}/assets/icon-192.svg">
+    <link rel="icon" href="{{ '/' ~ directory }}/assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ '/' ~ directory }}/assets/icon-192.svg">
     <css-placeholder token="{{ placeholder_token }}">
     <js-placeholder token="{{ placeholder_token }}">
     {{ attach_library('tukofreshi/global') }}
