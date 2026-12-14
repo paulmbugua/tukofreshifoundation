@@ -1,5 +1,14 @@
+FROM composer:2 AS build
+
+WORKDIR /app
+COPY composer.json ./
+RUN composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader
+COPY . ./
+
 FROM drupal:11-apache
 
-WORKDIR /var/www/html
-COPY . /var/www/html
-RUN chown -R www-data:www-data /var/www/html/web/sites/default
+WORKDIR /opt/drupal
+COPY --from=build /app /opt/drupal
+RUN mkdir -p web/sites/default/files \
+  && chown -R www-data:www-data web/sites/default/files \
+  && chmod -R ug+rwX web/sites/default/files
