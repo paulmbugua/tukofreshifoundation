@@ -22,10 +22,10 @@ final class FoundationController extends ControllerBase {
   }
 
   public function about(): array {
-    return $this->page('about', 'About me', 'A builder who stays curious', 'I work at the intersection of technology, communication and practical delivery. My favourite projects make something difficult feel clear, useful and possible.', [
-      ['title' => 'How I work', 'text' => 'I listen first, make the problem visible, build in small useful steps and leave behind systems that people can understand and own.', 'link' => '#approach', 'label' => 'My approach', 'tone' => 'green'],
-      ['title' => 'What I value', 'text' => 'Clarity over noise. Accessibility over exclusion. Good documentation over hidden knowledge. Steady progress over performative complexity.', 'link' => '#values', 'label' => 'My values', 'tone' => 'orange'],
-      ['title' => 'Where I am going', 'text' => 'Toward more thoughtful digital work: products that respect people, infrastructure that is dependable and stories that help good work travel further.', 'link' => '/contact', 'label' => 'Start a conversation', 'tone' => 'cream'],
+    return $this->page('about', 'About Tuko Freshi Foundation', 'Who we are', 'We are building a trusted home for nutrition knowledge, community learning and practical action that supports healthier, more resilient futures.', [
+      ['title' => 'Our purpose', 'text' => 'Make useful knowledge easier to find, understand and use.', 'link' => '#approach', 'label' => 'Our approach', 'tone' => 'green'],
+      ['title' => 'Our promise', 'text' => 'Lead with dignity, listen closely and keep learning visible.', 'link' => '#values', 'label' => 'Our values', 'tone' => 'orange'],
+      ['title' => 'Our invitation', 'text' => 'Better outcomes begin with collaboration across communities and institutions.', 'link' => '/contact', 'label' => 'Partner with us', 'tone' => 'cream'],
     ]);
   }
 
