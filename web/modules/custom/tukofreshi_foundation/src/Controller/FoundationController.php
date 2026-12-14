@@ -117,15 +117,7 @@ final class FoundationController extends ControllerBase {
   }
 
   public function impact(): array {
-    return $this->page('standard', 'Profile at a glance', 'What I bring', 'A compact view of the practice behind the work: thoughtful strategy, capable delivery and clear communication.', [
-      ['title' => 'Think clearly', 'text' => 'Turn a broad challenge into a useful brief, an understandable structure and a practical plan.', 'link' => '/programmes/strategy-systems', 'label' => 'Strategy & systems', 'tone' => 'green'],
-      ['title' => 'Build carefully', 'text' => 'Create accessible, maintainable digital products with a dependable path from local work to production.', 'link' => '/programmes/product-platforms', 'label' => 'Product & platforms', 'tone' => 'orange'],
-      ['title' => 'Leave teams stronger', 'text' => 'Document decisions, improve workflows and make the next person’s work easier.', 'link' => '/about', 'label' => 'How I work', 'tone' => 'cream'],
-    ], [
-      ['label' => 'Practice', 'value' => '01', 'note' => 'Clear thinking, useful making'],
-      ['label' => 'Strength', 'value' => 'Human', 'note' => 'Technology with context'],
-      ['label' => 'Next step', 'value' => 'Talk', 'note' => 'Bring me the question'],
-    ]);
+    return ['#theme' => 'tukofreshi_impact_dashboard', '#title' => $this->t('County Nutrition Dashboard'), '#county' => $this->t('Laikipia'), '#attached' => ['library' => ['tukofreshi/global']]];
   }
 
   public function adminDashboard(): array {

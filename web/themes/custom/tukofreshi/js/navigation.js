@@ -100,6 +100,11 @@
         if (panel && cells[29]) { selectCounty(cells[29]); }
         renderBundledMapImage();
       });
+      once('tuko-impact-dashboard', '.tf-impact-dashboard', context).forEach(function (dashboard) {
+        var apply = dashboard.querySelector('[data-dashboard-apply]'); var reset = dashboard.querySelector('[data-dashboard-reset]');
+        if (apply) { apply.addEventListener('click', function () { apply.textContent = 'Filters applied ✓'; setTimeout(function () { apply.textContent = 'Apply filters'; }, 1800); }); }
+        if (reset) { reset.addEventListener('click', function () { dashboard.querySelectorAll('select').forEach(function (select) { select.selectedIndex = 0; }); if (apply) { apply.textContent = 'Filters reset ✓'; setTimeout(function () { apply.textContent = 'Apply filters'; }, 1800); } }); }
+      });
     }
   };
 })(Drupal);

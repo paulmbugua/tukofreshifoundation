@@ -17,5 +17,9 @@ function tukofreshi_foundation_theme(): array {
       'variables' => ['name' => NULL, 'intro' => NULL, 'image' => NULL, 'objectives' => [], 'populations' => [], 'interventions' => [], 'activities' => [], 'outcomes' => [], 'slug' => NULL],
       'template' => 'tukofreshi-programme-detail',
     ],
+    'tukofreshi_impact_dashboard' => [
+      'variables' => ['title' => NULL, 'county' => 'Laikipia'],
+      'template' => 'tukofreshi-impact-dashboard',
+    ],
   ];
 }
