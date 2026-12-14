@@ -20,6 +20,9 @@ $settings['hash_salt'] = getenv('DRUPAL_HASH_SALT') ?: 'replace-me';
 $settings['trusted_host_patterns'] = [
   '^tukofreshifoundation\\.co\\.ke$',
   '^admin\\.tukofreshifoundation\\.co\\.ke$',
+  '^server\\.ekazi\\.co\\.ke$',
+  '^217\\.20\\.121\\.93$',
+  '^127\\.0\\.0\\.1$',
   '^localhost$',
 ];
 PHP
