@@ -1,0 +1,6 @@
+tukofreshi_foundation.admin_dashboard:
+  title: 'Tuko Freshi dashboard'
+  description: 'Foundation editorial workspace and handover tools.'
+  route_name: tukofreshi_foundation.admin_dashboard
+  parent: system.admin
+  weight: -10
