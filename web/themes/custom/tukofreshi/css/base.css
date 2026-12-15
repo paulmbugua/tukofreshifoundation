@@ -343,4 +343,29 @@ a:focus-visible,button:focus-visible,input:focus-visible { outline:.22rem solid 
 .tf-meal-map-populated { align-items:center; background:var(--tf-mint); display:grid; gap:2rem; grid-template-columns:1.4fr .8fr; padding:1.5rem; }.tf-map-visual { background:#d9e9d4; min-height:20rem; overflow:hidden; position:relative; }.tf-map-visual img { display:block; height:20rem; object-fit:contain; padding:1rem; width:100%; }.tf-map-insight { background:#fff; padding:1.5rem; }.tf-map-insight h3 { margin-top:1rem; }.tf-map-insight p { color:var(--tf-muted); font-size:.85rem; }.tf-map-pin-label { background:var(--tf-gold); color:var(--tf-deep); font-size:.65rem; font-weight:900; padding:.35rem .5rem; position:absolute; }.tf-map-pin-label--one { left:49%; top:40%; }.tf-map-pin-label--two { left:53%; top:51%; }.tf-map-pin-label--three { left:50%; top:68%; }
 @media (max-width:44rem) { .tf-meal-map-populated { grid-template-columns:1fr; }.tf-map-visual img { height:16rem; } }
 
+/* Editorial imagery and real Kenya map previews */
+.tf-programme-image { background:#dfeedd; }
+.tf-programme-image img { display:block; height:100%; object-fit:cover; width:100%; }
+.tf-programme-image:before,.tf-programme-image:after { display:none; }
+.tf-kenya-map--real { align-items:center; background:var(--tf-mint); display:flex; justify-content:center; }
+.tf-kenya-map--real > img { height:100%; object-fit:contain; padding:1.5rem 2.5rem 4.5rem; width:100%; }
+.tf-kenya-map--real .tf-map-label { bottom:1.5rem; left:1.5rem; }
+.tf-kenya-map--real .tf-map-pin { background:var(--tf-gold); border:2px solid #fff; border-radius:50%; color:var(--tf-deep); font-size:.6rem; font-weight:900; height:auto; padding:.3rem .45rem; width:auto; }
+.tf-kenya-map--real .tf-map-pin--one { left:48%; top:32%; }
+.tf-kenya-map--real .tf-map-pin--two { left:53%; top:52%; }
+.tf-kenya-map--real .tf-map-pin--three { left:49%; top:70%; }
+.tf-coverage-art--real { align-items:center; display:flex; justify-content:center; }
+.tf-coverage-art--real img { height:100%; object-fit:contain; padding:1.5rem 3rem 4rem; width:100%; }
+.tf-coverage-art--real > span { z-index:1; }
+.tf-story-art { overflow:hidden; }
+.tf-story-art img { display:block; height:100%; object-fit:cover; width:100%; }
+.tf-story-art:after { display:none; }
+.tf-story-small--photo { display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; padding:1.5rem; position:relative; }
+.tf-story-small--photo img { inset:0; height:100%; object-fit:cover; position:absolute; width:100%; }
+.tf-story-small--photo:after { background:linear-gradient(180deg,transparent 20%,rgba(11,61,49,.9) 100%); content:""; inset:0; position:absolute; }
+.tf-story-small--photo > * { position:relative; z-index:1; }
+.tf-story-small--photo .tf-tag,.tf-story-small--photo h3 { color:#fff; }
+.tf-story-small--photo a { color:var(--tf-gold); }
+@media (max-width:44rem) { .tf-kenya-map--real > img,.tf-coverage-art--real img { padding:1rem 1.2rem 3.5rem; } }
+
 
