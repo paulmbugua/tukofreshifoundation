@@ -6,6 +6,13 @@ tukofreshi_foundation.dashboard:
   requirements:
     _permission: 'access content'
 
+tukofreshi_foundation.meal_dashboard:
+  path: '/impact-meal'
+  defaults:
+    _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::mealDashboard'
+    _title: 'Impact, evidence and learning'
+  requirements: { _permission: 'access content' }
+
 tukofreshi_foundation.home:
   path: '/home'
   defaults:

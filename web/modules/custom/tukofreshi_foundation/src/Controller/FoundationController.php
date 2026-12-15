@@ -115,6 +115,8 @@ final class FoundationController extends ControllerBase {
     return ['#theme' => 'tukofreshi_impact_dashboard', '#title' => $this->t('County Nutrition Dashboard'), '#county' => $this->t('Laikipia'), '#attached' => ['library' => ['tukofreshi/global']]];
   }
 
+  public function mealDashboard(): array { return ['#theme' => 'tukofreshi_editorial', '#content_type' => 'meal', '#title' => $this->t('Impact, Evidence and Learning'), '#attached' => ['library' => ['tukofreshi/global']]]; }
+
   public function adminDashboard(): array {
     return [
       '#theme' => 'tukofreshi_admin_dashboard', '#title' => $this->t('Profile dashboard'), '#attached' => ['library' => ['tukofreshi/global']],
