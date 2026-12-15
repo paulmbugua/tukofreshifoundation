@@ -1,0 +1,34 @@
+tukofreshi_foundation.homepage:
+  type: config_object
+  label: 'Tuko Freshi homepage content'
+  mapping:
+    hero_title:
+      type: text
+      label: 'Hero headline'
+    hero_intro:
+      type: text
+      label: 'Hero supporting text'
+    approach_heading:
+      type: text
+      label: 'Approach heading'
+    approach_body:
+      type: text
+      label: 'Approach text'
+    feature_heading:
+      type: text
+      label: 'Featured focus heading'
+    feature_body:
+      type: text
+      label: 'Featured focus text'
+    cta_heading:
+      type: text
+      label: 'Call to action heading'
+    cta_body:
+      type: text
+      label: 'Call to action text'
+    newsletter_heading:
+      type: text
+      label: 'Newsletter heading'
+    newsletter_body:
+      type: text
+      label: 'Newsletter text'

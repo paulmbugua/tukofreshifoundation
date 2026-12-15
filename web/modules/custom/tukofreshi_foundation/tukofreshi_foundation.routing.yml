@@ -118,3 +118,11 @@ tukofreshi_foundation.admin_dashboard:
     _title: 'Foundation dashboard'
   requirements:
     _permission: 'administer site configuration'
+
+tukofreshi_foundation.homepage_settings:
+  path: '/admin/config/tukofreshi/homepage'
+  defaults:
+    _form: '\Drupal\tukofreshi_foundation\Form\HomepageSettingsForm'
+    _title: 'Homepage content'
+  requirements:
+    _permission: 'administer site configuration'

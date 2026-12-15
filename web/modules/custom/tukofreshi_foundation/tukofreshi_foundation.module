@@ -6,7 +6,7 @@ declare(strict_types=1);
 function tukofreshi_foundation_theme(): array {
   return [
     'tukofreshi_site_page' => [
-      'variables' => ['title' => NULL, 'page_type' => 'standard', 'eyebrow' => NULL, 'intro' => NULL, 'cards' => [], 'stats' => [], 'categories' => [], 'counties' => [], 'notice' => ''],
+      'variables' => ['title' => NULL, 'page_type' => 'standard', 'eyebrow' => NULL, 'intro' => NULL, 'cards' => [], 'stats' => [], 'categories' => [], 'counties' => [], 'notice' => '', 'home_settings' => []],
       'template' => 'tukofreshi-site-page',
     ],
     'tukofreshi_admin_dashboard' => [

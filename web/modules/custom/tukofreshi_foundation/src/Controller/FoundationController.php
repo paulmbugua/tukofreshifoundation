@@ -9,7 +9,7 @@ use Drupal\Core\Controller\ControllerBase;
 /** Personal profile and portfolio pages for Paul Mbugua. */
 final class FoundationController extends ControllerBase {
   public function home(): array {
-    return $this->page('home', 'Nourishing Lives. Empowering Communities.', 'Tuko Freshi Foundation', 'We work toward healthier families and stronger communities through nutrition education, maternal and child wellbeing, food security and practical community learning.', [
+    $page = $this->page('home', 'Nourishing Lives. Empowering Communities.', 'Tuko Freshi Foundation', 'We work toward healthier families and stronger communities through nutrition education, maternal and child wellbeing, food security and practical community learning.', [
       ['title' => 'Maternal & child nutrition', 'text' => 'Supporting families with accessible, respectful nutrition knowledge from pregnancy through early childhood.', 'link' => '/programmes/nutrition-wellbeing', 'label' => 'Explore the programme', 'tone' => 'green'],
       ['title' => 'Community health', 'text' => 'Equipping communities and frontline teams with learning that helps turn knowledge into action.', 'link' => '/programmes/community-learning', 'label' => 'Learn about our approach', 'tone' => 'orange'],
       ['title' => 'Food security & resilience', 'text' => 'Connecting nutritious diets, local food systems and household resilience for a healthier future.', 'link' => '/programmes/food-security', 'label' => 'Discover our work', 'tone' => 'cream'],
@@ -19,6 +19,8 @@ final class FoundationController extends ControllerBase {
       ['label' => 'Languages', 'value' => '2', 'note' => 'English and Kiswahili'],
       ['label' => 'Community focus', 'value' => '1', 'note' => 'Dignity at the centre'],
     ], 'Figures on this page are clearly identified as demonstration data until verified Foundation reporting is available.');
+    $page['#home_settings'] = $this->config('tukofreshi_foundation.homepage')->getRawData();
+    return $page;
   }
 
   public function about(): array {
@@ -121,6 +123,7 @@ final class FoundationController extends ControllerBase {
     return [
       '#theme' => 'tukofreshi_admin_dashboard', '#title' => $this->t('Profile dashboard'), '#attached' => ['library' => ['tukofreshi/global']],
       '#cards' => [
+        ['title' => 'Homepage content', 'text' => 'Edit the homepage hero, approach, featured focus, call to action and newsletter copy.', 'link' => '/admin/config/tukofreshi/homepage', 'label' => 'Edit homepage', 'tone' => 'green'],
         ['title' => 'Content workspace', 'text' => 'Create and organise portfolio entries, journal notes, resources and profile updates.', 'link' => '/admin/content', 'label' => 'Manage content', 'tone' => 'green'],
         ['title' => 'Site structure', 'text' => 'Manage content types, media, menus and the shape of the public profile.', 'link' => '/admin/structure', 'label' => 'Open structure', 'tone' => 'orange'],
         ['title' => 'Public preview', 'text' => 'Review the public profile, selected work and contact journey before sharing a release.', 'link' => '/', 'label' => 'View public site', 'tone' => 'cream'],

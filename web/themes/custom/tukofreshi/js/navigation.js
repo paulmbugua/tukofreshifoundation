@@ -105,6 +105,20 @@
         if (apply) { apply.addEventListener('click', function () { apply.textContent = 'Filters applied ✓'; setTimeout(function () { apply.textContent = 'Apply filters'; }, 1800); }); }
         if (reset) { reset.addEventListener('click', function () { dashboard.querySelectorAll('select').forEach(function (select) { select.selectedIndex = 0; }); if (apply) { apply.textContent = 'Filters reset ✓'; setTimeout(function () { apply.textContent = 'Apply filters'; }, 1800); } }); }
       });
+      once('tuko-home-motion', '.tf-page--home', context).forEach(function (home) {
+        var revealItems = home.querySelectorAll('.tf-intro-band, .tf-impact, .tf-programmes, .tf-feature, .tf-map-section, .tf-coverage, .tf-stories, .tf-news, .tf-cta, .tf-newsletter, .tf-stat, .tf-image-card, .tf-story-feature, .tf-story-small');
+        revealItems.forEach(function (item, index) { item.classList.add('tf-reveal'); item.style.setProperty('--tf-reveal-delay', Math.min(index % 6, 5) * 70 + 'ms'); });
+        if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
+          }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+          revealItems.forEach(function (item) { observer.observe(item); });
+        } else { revealItems.forEach(function (item) { item.classList.add('is-visible'); }); }
+        var hero = home.querySelector('.tf-hero--home');
+        if (hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          hero.addEventListener('pointermove', function (event) { var rect = hero.getBoundingClientRect(); hero.style.setProperty('--tf-pointer-x', ((event.clientX - rect.left) / rect.width * 100).toFixed(1) + '%'); hero.style.setProperty('--tf-pointer-y', ((event.clientY - rect.top) / rect.height * 100).toFixed(1) + '%'); });
+        }
+      });
     }
   };
 })(Drupal);
