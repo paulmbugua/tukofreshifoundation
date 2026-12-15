@@ -21,5 +21,9 @@ function tukofreshi_foundation_theme(): array {
       'variables' => ['title' => NULL, 'county' => 'Laikipia'],
       'template' => 'tukofreshi-impact-dashboard',
     ],
+    'tukofreshi_editorial' => [
+      'variables' => ['content_type' => 'news', 'title' => NULL, 'eyebrow' => NULL, 'intro' => NULL],
+      'template' => 'tukofreshi-editorial',
+    ],
   ];
 }

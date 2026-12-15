@@ -48,11 +48,25 @@ tukofreshi_foundation.news:
     _title: 'News and insights'
   requirements: { _permission: 'access content' }
 
+tukofreshi_foundation.article:
+  path: '/news/community-nutrition-learning'
+  defaults:
+    _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::article'
+    _title: 'Community nutrition learning'
+  requirements: { _permission: 'access content' }
+
 tukofreshi_foundation.events:
   path: '/events'
   defaults:
     _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::events'
     _title: 'Events'
+  requirements: { _permission: 'access content' }
+
+tukofreshi_foundation.event:
+  path: '/events/community-nutrition-learning-session'
+  defaults:
+    _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::event'
+    _title: 'Community nutrition learning session'
   requirements: { _permission: 'access content' }
 
 tukofreshi_foundation.counties:
@@ -67,6 +81,13 @@ tukofreshi_foundation.stories:
   defaults:
     _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::stories'
     _title: 'Stories'
+  requirements: { _permission: 'access content' }
+
+tukofreshi_foundation.story:
+  path: '/stories/laikipia-caregivers'
+  defaults:
+    _controller: '\Drupal\tukofreshi_foundation\Controller\FoundationController::story'
+    _title: 'Community success story'
   requirements: { _permission: 'access content' }
 
 tukofreshi_foundation.contact:

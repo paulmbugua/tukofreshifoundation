@@ -76,20 +76,16 @@ final class FoundationController extends ControllerBase {
   }
 
   public function news(): array {
-    return $this->page('listing', 'Journal', 'Recent thinking', 'A running record of what I am learning, building and paying attention to.', [
-      ['title' => 'Making a public-facing platform feel human', 'text' => 'A note on voice, navigation and the details that make a site feel welcoming.', 'link' => '#', 'label' => 'Read journal entry', 'tone' => 'green', 'tag' => 'Design'],
-      ['title' => 'From idea to a live service', 'text' => 'What changes when a project moves from a local build into a real production environment.', 'link' => '#', 'label' => 'Read journal entry', 'tone' => 'orange', 'tag' => 'Delivery'],
-      ['title' => 'Learning in public, responsibly', 'text' => 'How to share progress without losing care, context or respect for the people involved.', 'link' => '#', 'label' => 'Read journal entry', 'tone' => 'cream', 'tag' => 'Reflection'],
-    ]);
+    return ['#theme' => 'tukofreshi_editorial', '#content_type' => 'news', '#title' => $this->t('News & Stories'), '#eyebrow' => $this->t('Ideas, updates and community voices'), '#intro' => $this->t('A considered editorial space for the work, learning and people shaping healthier, more resilient communities.'), '#attached' => ['library' => ['tukofreshi/global']]];
   }
 
+  public function article(): array { return ['#theme' => 'tukofreshi_editorial', '#content_type' => 'article', '#title' => $this->t('Community nutrition learning is growing in Laikipia'), '#attached' => ['library' => ['tukofreshi/global']]]; }
+
   public function events(): array {
-    return $this->page('listing', 'Speaking & collaboration', 'Let’s make something useful', 'I am open to thoughtful conversations, product reviews, collaborative builds and opportunities to share what I am learning.', [
-      ['title' => 'Project conversations', 'text' => 'A focused conversation about a product idea, digital challenge or platform that needs a clearer next step.', 'link' => '/contact', 'label' => 'Book a conversation', 'tone' => 'green', 'tag' => 'Available'],
-      ['title' => 'Build reviews', 'text' => 'A second pair of eyes on your information architecture, publishing workflow or deployment plan.', 'link' => '/contact', 'label' => 'Request a review', 'tone' => 'orange', 'tag' => 'Available'],
-      ['title' => 'Community learning', 'text' => 'Conversations about technology, content and the practical work of building for people.', 'link' => '/contact', 'label' => 'Invite me', 'tone' => 'cream', 'tag' => 'Conversation'],
-    ]);
+    return ['#theme' => 'tukofreshi_editorial', '#content_type' => 'events', '#title' => $this->t('Upcoming events'), '#eyebrow' => $this->t('Learn together'), '#intro' => $this->t('Join conversations, learning sessions and exchanges that connect nutrition knowledge with practical community action.'), '#attached' => ['library' => ['tukofreshi/global']]];
   }
+
+  public function event(): array { return ['#theme' => 'tukofreshi_editorial', '#content_type' => 'event', '#title' => $this->t('Community nutrition learning session'), '#attached' => ['library' => ['tukofreshi/global']]]; }
 
   public function counties(): array {
     $page = $this->page('counties', 'Where We Work', 'Geographic coverage', 'Explore county-level programme coverage, learning activity and reporting context across Kenya.', []);
@@ -99,11 +95,10 @@ final class FoundationController extends ControllerBase {
   }
 
   public function stories(): array {
-    return $this->page('listing', 'Selected work', 'Things I have been thinking about', 'A portfolio grows through useful work. This space is ready for projects, case studies and lessons learned.', [
-      ['title' => 'Tuko Freshi Foundation platform', 'text' => 'A content-led foundation platform bringing together a clear public presence, editorial tools and a reliable production path.', 'link' => '/', 'label' => 'View the platform', 'tone' => 'green', 'tag' => 'Featured project'],
-      ['title' => 'Content systems that scale', 'text' => 'A case study space for the structures, workflows and decisions behind durable digital products.', 'link' => '/contact', 'label' => 'Discuss a case study', 'tone' => 'orange', 'tag' => 'Coming next'],
-    ]);
+    return ['#theme' => 'tukofreshi_editorial', '#content_type' => 'stories', '#title' => $this->t('Community stories'), '#eyebrow' => $this->t('People, place and possibility'), '#intro' => $this->t('Respectful stories of the questions communities are asking, the knowledge they carry and the change they are shaping.'), '#attached' => ['library' => ['tukofreshi/global']]];
   }
+
+  public function story(): array { return ['#theme' => 'tukofreshi_editorial', '#content_type' => 'story', '#title' => $this->t('A circle of care around every child'), '#attached' => ['library' => ['tukofreshi/global']]]; }
 
   public function contact(): array {
     return $this->page('contact', 'Let’s talk', 'Have a project in mind?', 'Tell me what you are trying to make clearer, more useful or more possible. I will respond with the next sensible step.', [
