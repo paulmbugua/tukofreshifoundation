@@ -25,5 +25,9 @@ function tukofreshi_foundation_theme(): array {
       'variables' => ['content_type' => 'news', 'title' => NULL, 'eyebrow' => NULL, 'intro' => NULL],
       'template' => 'tukofreshi-editorial',
     ],
+    'tukofreshi_meal_dashboard' => [
+      'variables' => ['title' => NULL],
+      'template' => 'tukofreshi-meal-dashboard',
+    ],
   ];
 }
